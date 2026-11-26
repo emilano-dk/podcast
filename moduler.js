@@ -4,12 +4,15 @@
 // module script failed"), mens de statiske virkede.
 import * as analytics from "./moduler/analytics/analytics.js";
 import * as tools from "./moduler/tools/tools.js";
+import * as moodboard from "./moduler/moodboard/moodboard.js";
 
 export const MODULER = [
   { id: "analytics", navn: "Analytics", ikon: "📈", tekst: "Views, afspilninger og følgere",
     hent: async () => analytics },
   { id: "tools", navn: "Radar", ikon: "📡", tekst: "Gem et tool, du vil tjekke ud",
     hent: async () => tools },
+  { id: "moodboard", navn: "Moodboard", ikon: "✦", tekst: "Gem inspiration og skærmbilleder",
+    hent: async () => moodboard },
 ];
 
 // Vises dæmpet i modulvælgeren, så det er tydeligt, at der kommer mere.
