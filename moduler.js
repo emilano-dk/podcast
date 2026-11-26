@@ -6,16 +6,22 @@ import * as analytics from "./moduler/analytics/analytics.js";
 import * as tools from "./moduler/tools/tools.js";
 import * as moodboard from "./moduler/moodboard/moodboard.js";
 import * as pipeline from "./moduler/pipeline/pipeline.js";
+import * as feedback from "./moduler/feedback/feedback.js";
+import * as planlagt from "./moduler/planlagt/planlagt.js";
 
 export const MODULER = [
   { id: "analytics", navn: "Analytics", ikon: "📈", tekst: "Views, afspilninger og følgere",
     hent: async () => analytics },
+  { id: "planlagt", navn: "Planlagt", ikon: "🗓", tekst: "Reels i Buffer med tidspunkt og cover",
+    hent: async () => planlagt },
   { id: "tools", navn: "Radar", ikon: "📡", tekst: "Gem et tool, du vil tjekke ud",
     hent: async () => tools },
   { id: "moodboard", navn: "Moodboard", ikon: "✦", tekst: "Gem inspiration og skærmbilleder",
     hent: async () => moodboard },
   { id: "pipeline", navn: "Gæste-idé", ikon: "🎙", tekst: "Læg en mulig gæst i pipelinen",
     hent: async () => pipeline },
+  { id: "feedback", navn: "Feedback", ikon: "💬", tekst: "Gem hvad folk siger om podcasten",
+    hent: async () => feedback },
 ];
 
 // Vises dæmpet i modulvælgeren, så det er tydeligt, at der kommer mere.
