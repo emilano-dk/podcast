@@ -3,10 +3,13 @@
 // Modulerne importeres statisk: Safari på iPhone afviste den dynamiske import() ("Importing a
 // module script failed"), mens de statiske virkede.
 import * as analytics from "./moduler/analytics/analytics.js";
+import * as tools from "./moduler/tools/tools.js";
 
 export const MODULER = [
   { id: "analytics", navn: "Analytics", ikon: "📈", tekst: "Views, afspilninger og følgere",
     hent: async () => analytics },
+  { id: "tools", navn: "Radar", ikon: "📡", tekst: "Gem et tool, du vil tjekke ud",
+    hent: async () => tools },
 ];
 
 // Vises dæmpet i modulvælgeren, så det er tydeligt, at der kommer mere.
