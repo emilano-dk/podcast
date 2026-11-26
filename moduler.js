@@ -5,6 +5,7 @@
 import * as analytics from "./moduler/analytics/analytics.js";
 import * as tools from "./moduler/tools/tools.js";
 import * as moodboard from "./moduler/moodboard/moodboard.js";
+import * as pipeline from "./moduler/pipeline/pipeline.js";
 
 export const MODULER = [
   { id: "analytics", navn: "Analytics", ikon: "📈", tekst: "Views, afspilninger og følgere",
@@ -13,6 +14,8 @@ export const MODULER = [
     hent: async () => tools },
   { id: "moodboard", navn: "Moodboard", ikon: "✦", tekst: "Gem inspiration og skærmbilleder",
     hent: async () => moodboard },
+  { id: "pipeline", navn: "Gæste-idé", ikon: "🎙", tekst: "Læg en mulig gæst i pipelinen",
+    hent: async () => pipeline },
 ];
 
 // Vises dæmpet i modulvælgeren, så det er tydeligt, at der kommer mere.
