@@ -19,6 +19,7 @@ stil.textContent = `
 .pla-cap{font-size:13.5px;line-height:1.45;color:var(--svag);margin-top:10px;white-space:pre-wrap}
 .pla-top{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 6px;font-size:12.5px;color:var(--svag)}
 .pla-tom{font-size:14px;color:var(--svag)}
+.pla-vent{display:inline-block;font:650 11px/1 var(--sans);padding:5px 8px;border-radius:999px;background:var(--kort2);color:var(--sand);margin-top:8px}
 #faner:empty{display:none}
 `;
 
@@ -49,7 +50,7 @@ export async function mount(ctx) {
 
   function tegn() {
     const reels = (snap?.data?.reels || []).filter((r) => new Date(r.tid) > Date.now() - 15 * 60e3);
-    const top = snap ? `<div class="pla-top"><span>${reels.length} ${reels.length === 1 ? "reel" : "reels"} i Buffer</span><span>Opdateret ${esc(klok(snap.laget))}</span></div>` : "";
+    const top = snap ? `<div class="pla-top"><span>${reels.length} ${reels.length === 1 ? "reel" : "reels"} planlagt</span><span>Opdateret ${esc(klok(snap.laget))}</span></div>` : "";
     if (!reels.length) {
       ctx.indhold.innerHTML = `<div class="sektion">Planlagt</div>${top}<div class="kort pla-tom">${snap ? "Intet planlagt i Buffer lige nu." : "Træk ned for at hente fra Macen."}</div>`;
       return;
@@ -64,6 +65,7 @@ export async function mount(ctx) {
         <div class="pla-krop"><div class="pla-tid">${d.toLocaleTimeString("da-DK", { hour: "2-digit", minute: "2-digit" })}<span>${om(d)}</span></div>
           <div class="pla-titel">${esc(r.titel)}</div>${r.gaest ? `<div class="pla-gaest">${esc(r.gaest)}</div>` : ""}
           <div class="pla-pl">${r.platforme.map((p) => `<b>${PLATFORM[p] || esc(p)}</b>`).join("")}</div>
+          ${r.venter ? `<div class="pla-vent">⏳ Venter på plads i Buffer</div>` : ""}
           ${aaben && r.caption ? `<div class="pla-cap">${esc(r.caption)}</div>` : ""}</div></div>`;
     }
     ctx.indhold.innerHTML = html;
