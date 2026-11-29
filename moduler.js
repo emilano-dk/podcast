@@ -9,6 +9,7 @@ import * as pipeline from "./moduler/pipeline/pipeline.js";
 import * as feedback from "./moduler/feedback/feedback.js";
 import * as planlagt from "./moduler/planlagt/planlagt.js";
 import * as kalender from "./moduler/kalender/kalender.js";
+import * as ideer from "./moduler/ideer/ideer.js";
 
 export const MODULER = [
   { id: "analytics", navn: "Analytics", ikon: "📈", tekst: "Views, afspilninger og følgere",
@@ -17,6 +18,8 @@ export const MODULER = [
     hent: async () => planlagt },
   { id: "kalender", navn: "Kalender", ikon: "📅", tekst: "Måneden: episoder, reels og hvornår næste gæst skal gøres klar",
     hent: async () => kalender },
+  { id: "ideer", navn: "Idéer", ikon: "💡", tekst: "Skriv en idé ned til idébanken",
+    hent: async () => ideer },
   { id: "tools", navn: "Radar", ikon: "📡", tekst: "Gem et tool, du vil tjekke ud",
     hent: async () => tools },
   { id: "moodboard", navn: "Moodboard", ikon: "✦", tekst: "Gem inspiration og skærmbilleder",
