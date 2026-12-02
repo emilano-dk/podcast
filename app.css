@@ -51,9 +51,10 @@ input:focus{border-color:var(--sand)}
 /* ── Skal ─────────────────────────────── */
 #top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;
   padding:calc(10px + var(--top)) 16px 10px;isolation:isolate}
-/* Sløringen ligger i et lag bag indholdet: med backdrop-filter på selve #top tegner iPhone logo og tekst sløret. */
+/* Ingen backdrop-filter i toppen (2026-12-02): iPhone tegnede logo og tekst sløret, både med filteret på #top og på et lag
+   bag indholdet. Kun farveovergangen, så indholdet toner ud under bjælken. */
 #top::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(var(--bg) 60%,transparent);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+  background:linear-gradient(var(--bg) 60%,transparent)}
 .modul-knap{display:flex;align-items:center;gap:10px;text-align:left}
 .modul-knap small{display:block;font-size:10.5px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--svag)}
 .modul-knap b{display:block;font:400 21px/1.05 var(--serif)}
